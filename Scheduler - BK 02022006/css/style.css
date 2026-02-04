@@ -1,0 +1,269 @@
+/* --- General Reset --- */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: Arial, sans-serif;
+}
+
+body {
+  background: #f4f6f9;
+  color: #333;
+}
+
+/* --- Container --- */
+.container {
+  display: flex;
+  height: 100vh;
+}
+
+/* --- Sidebar --- */
+.sidebar {
+  width: 220px;
+  background: #1e293b;
+  color: #fff;
+  padding: 20px;
+  flex-shrink: 0;
+}
+
+.sidebar .logo {
+  text-align: center;
+  margin-bottom: 30px;
+  font-size: 22px;
+  font-weight: bold;
+}
+
+.sidebar ul {
+  list-style: none;
+}
+
+.sidebar ul li {
+  margin-bottom: 15px;
+}
+
+.sidebar ul li a {
+  color: #cbd5e1;
+  text-decoration: none;
+  display: block;
+  padding: 10px;
+  border-radius: 6px;
+  transition: 0.2s;
+}
+
+.sidebar ul li.active a,
+.sidebar ul li a:hover {
+  background: #3b82f6;
+  color: #fff;
+}
+
+/* --- Main Content --- */
+.content {
+  flex: 1;
+  padding: 30px;
+  overflow-x: auto;
+}
+
+/* --- Table Styling --- */
+.data-table {
+  width: 100%;
+  border-collapse: collapse;
+  background: #fff;
+  box-shadow: 0 0 10px rgba(0,0,0,0.05);
+  border-radius: 8px;
+  overflow: hidden;
+}
+
+.data-table thead {
+  background: #3b82f6;
+  color: #fff;
+}
+
+.data-table th,
+.data-table td {
+  padding: 12px 15px;
+  text-align: left;
+  border-bottom: 1px solid #e0e0e0;
+}
+
+.data-table tbody tr:hover {
+  background: #f1f5f9;
+}
+
+.data-table tbody tr td a {
+  color: #3b82f6;
+  text-decoration: none;
+  margin-right: 8px;
+  font-size: 14px;
+}
+
+.data-table tbody tr td a:hover {
+  text-decoration: underline;
+}
+
+/* --- Search Box --- */
+#searchInput {
+  padding: 8px 12px;
+  width: 300px;
+  margin-bottom: 15px;
+  border: 1px solid #ccc;
+  border-radius: 4px;
+}
+
+/* --- Add Button --- */
+.add-button {
+  display: inline-block;
+  padding: 8px 15px;
+  background: #3b82f6;
+  color: #fff;
+  border-radius: 5px;
+  text-decoration: none;
+  margin-top: 10px;
+}
+
+.add-button:hover {
+  background: #2563eb;
+}
+
+/* Modal background */
+.modal {
+    display: none;
+    position: fixed;
+    z-index: 1000;
+    left: 0; top: 0;
+    width: 100%; height: 100%;
+    overflow: auto;
+    background-color: rgba(0,0,0,0.5);
+}
+
+/* Modal content box */
+.modal-content {
+    background-color: #fff;
+    margin: 10% auto;
+    padding: 20px;
+    border-radius: 8px;
+    width: 400px;
+    position: relative;
+}
+
+/* Close button */
+.modal .close {
+    color: #aaa;
+    float: right;
+    font-size: 28px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.modal .close:hover {
+    color: #000;
+}
+
+.modal form label {
+    display: block;
+    margin-top: 10px;
+}
+
+.modal form input {
+    width: 100%;
+    padding: 8px;
+    margin-top: 4px;
+    border-radius: 4px;
+    border: 1px solid #ccc;
+}
+
+.modal form button {
+    margin-top: 15px;
+    padding: 8px 15px;
+    background: #3b82f6;
+    color: #fff;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+}
+
+.modal form button:hover {
+    background: #2563eb;
+}
+
+.table-container {
+    overflow-x: auto;
+    max-width: 100%;
+    margin-top: 20px;
+}
+
+/* Table styling */
+.summary-table {
+    border-collapse: collapse;
+    width: 100%;
+    min-width: 1000px;
+}
+
+.summary-table th,
+.summary-table td {
+    padding: 8px 10px;
+    text-align: center;
+    border: 1px solid #e0e0e0;
+    min-width: 60px;
+}
+
+/* Header sticky */
+.summary-table thead th {
+    background: #3b82f6;
+    color: #fff;
+    position: sticky;
+    top: 0;
+    z-index: 2;
+}
+
+/* Member column sticky */
+.summary-table th:first-child,
+.summary-table td:first-child {
+    position: sticky;
+    left: 0;
+    background: #f3f4f6;
+    z-index: 3;
+    text-align: left;
+    font-weight: 600;
+}
+
+/* Shift highlight */
+.shift-cell {
+    background-color: #dbeafe;
+    font-weight: 500;
+}
+
+/* Holiday highlight */
+.summary-table .holiday {
+    background-color: #fca5a5;
+    cursor: pointer;
+}
+
+/* Modal */
+.modal {
+    display: none;
+    position: fixed;
+    z-index: 1000;
+    left: 0; top: 0;
+    width: 100%; height: 100%;
+    background-color: rgba(0,0,0,0.5);
+}
+
+.modal-content {
+    background: #fff;
+    margin: 10% auto;
+    padding: 20px;
+    width: 400px;
+    border-radius: 8px;
+    position: relative;
+}
+
+.modal .close {
+    float: right;
+    font-size: 28px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.modal .close:hover {
+    color: #000;
+}

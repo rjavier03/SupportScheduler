@@ -1,0 +1,270 @@
+/* --- General Reset --- */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: Arial, sans-serif;
+}
+
+body {
+    background: #f4f6f9;
+    color: #333;
+    overflow-x: hidden;
+}
+
+/* --- Container --- */
+.container {
+    display: flex;
+    height: 100vh;
+}
+
+/* --- Sidebar --- */
+.sidebar {
+    width: 220px;
+    background: #1e293b;
+    color: #fff;
+    padding: 20px;
+    flex-shrink: 0;
+}
+
+.sidebar .logo {
+    text-align: center;
+    margin-bottom: 30px;
+    font-size: 22px;
+    font-weight: bold;
+}
+
+.sidebar ul {
+    list-style: none;
+}
+
+.sidebar ul li {
+    margin-bottom: 15px;
+}
+
+.sidebar ul li a {
+    color: #cbd5e1;
+    text-decoration: none;
+    display: block;
+    padding: 10px;
+    border-radius: 6px;
+    transition: 0.2s;
+}
+
+.sidebar ul li.active a,
+.sidebar ul li a:hover {
+    background: #3b82f6;
+    color: #fff;
+}
+
+/* --- Main Content --- */
+.content {
+    flex: 1;
+    padding: 30px;
+}
+
+/* --- Search Box --- */
+#searchInput {
+    padding: 8px 12px;
+    width: 300px;
+    margin-bottom: 15px;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+}
+
+/* --- Add Button --- */
+.add-button {
+    display: inline-block;
+    padding: 8px 15px;
+    background: #3b82f6;
+    color: #fff;
+    border-radius: 5px;
+    text-decoration: none;
+    margin-top: 10px;
+    cursor: pointer;
+}
+
+.add-button:hover {
+    background: #2563eb;
+}
+
+/* --- Table Container (scrollable) --- */
+.table-container {
+    width: 100%;
+    max-height: 70vh; /* adjust height */
+    overflow-x: auto;
+    overflow-y: auto;
+    -webkit-overflow-scrolling: touch;
+    border-radius: 8px;
+    margin-top: 20px;
+    height: 65vh;
+}
+
+/* --- Table Styles --- */
+.data-table {
+    width: 100%;
+    min-width: 900px;
+    border-collapse: collapse;
+}
+
+/* --- Sticky Header --- */
+.data-table thead th {
+    position: sticky;
+    top: 0;
+    background-color: #3b82f6;
+    color: #fff;
+    z-index: 5;
+    padding: 12px 15px;
+    text-align: left;
+    border-bottom: 1px solid #e0e0e0;
+}
+
+/* --- Table Body --- */
+.data-table tbody td {
+    padding: 12px 15px;
+    border-bottom: 1px solid #e0e0e0;
+    text-align: left;
+}
+
+/* --- Row Hover --- */
+.data-table tbody tr:hover {
+    background-color: #f1f5f9;
+}
+
+/* --- Edit & Delete Buttons --- */
+.data-table button.editBtn,
+.data-table button.deleteBtn {
+    padding: 5px 10px;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+    font-size: 0.9rem;
+    transition: all 0.2s ease;
+}
+
+.data-table button.editBtn {
+    background-color: #007BFF;
+    color: #fff;
+    margin-right: 5px;
+}
+
+.data-table button.editBtn:hover {
+    background-color: #0056b3;
+}
+
+.data-table button.deleteBtn {
+    background-color: #dc3545;
+    color: #fff;
+}
+
+.data-table button.deleteBtn:hover {
+    background-color: #a71d2a;
+}
+
+.data-table button:disabled {
+    background-color: #ccc;
+    cursor: not-allowed;
+    color: #666;
+}
+
+/* --- Modal --- */
+.modal {
+    display: none;
+    position: fixed;
+    z-index: 1000;
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 100%;
+    overflow: auto;
+    background-color: rgba(0, 0, 0, 0.5);
+}
+
+.modal-content {
+    background: #fff;
+    margin: 10% auto;
+    padding: 20px;
+    width: 400px;
+    border-radius: 8px;
+    position: relative;
+}
+
+.modal .close {
+    float: right;
+    font-size: 28px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.modal .close:hover {
+    color: #000;
+}
+
+.modal form label {
+    display: block;
+    margin-top: 10px;
+}
+
+.modal form input {
+    width: 100%;
+    padding: 8px;
+    margin-top: 4px;
+    border-radius: 4px;
+    border: 1px solid #ccc;
+}
+
+.modal form button {
+    margin-top: 15px;
+    padding: 8px 15px;
+    background: #3b82f6;
+    color: #fff;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+}
+
+.modal form button:hover {
+    background: #2563eb;
+}
+
+/* --- Toggle Switch --- */
+.toggle-switch {
+    position: relative;
+    display: inline-block;
+    width: 52px;
+    height: 28px;
+    vertical-align: middle;
+}
+
+.toggle-switch input {
+    display: none;
+}
+
+.slider {
+    position: absolute;
+    cursor: pointer;
+    inset: 0;
+    background-color: #ccc;
+    border-radius: 34px;
+    transition: 0.3s;
+}
+
+.slider::before {
+    content: "";
+    position: absolute;
+    height: 22px;
+    width: 22px;
+    left: 3px;
+    bottom: 3px;
+    background-color: #fff;
+    border-radius: 50%;
+    transition: 0.3s;
+}
+
+.toggle-switch input:checked + .slider {
+    background-color: #4CAF50;
+}
+
+.toggle-switch input:checked + .slider::before {
+    transform: translateX(24px);
+}

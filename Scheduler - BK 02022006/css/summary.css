@@ -1,0 +1,412 @@
+/* =========================
+   GENERAL RESET
+========================= */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: Arial, sans-serif;
+}
+
+body {
+    background: #f4f6f9;
+    color: #333;
+}
+
+/* =========================
+   CONTAINER & SIDEBAR
+========================= */
+.container {
+    display: flex;
+    height: 100vh;
+}
+
+.sidebar {
+    width: 220px;
+    background: #1e293b;
+    color: #fff;
+    padding: 20px;
+    flex-shrink: 0;
+}
+
+.sidebar .logo {
+    text-align: center;
+    margin-bottom: 30px;
+    font-size: 22px;
+    font-weight: bold;
+}
+
+.sidebar ul {
+    list-style: none;
+}
+
+.sidebar ul li {
+    margin-bottom: 15px;
+}
+
+.sidebar ul li a {
+    color: #cbd5e1;
+    text-decoration: none;
+    display: block;
+    padding: 10px;
+    border-radius: 6px;
+    transition: 0.2s;
+}
+
+.sidebar ul li.active a,
+.sidebar ul li a:hover {
+    background: #3b82f6;
+    color: #fff;
+}
+
+.content {
+    flex: 1;
+    padding: 20px;
+    overflow-x: auto;
+}
+
+/* =========================
+   ZOOM / RESIZER CONTROL
+========================= */
+.zoom-control {
+    margin-bottom: 15px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.zoom-control label {
+    font-weight: bold;
+}
+
+/* =========================
+   TABLE WRAPPER
+========================= */
+.table-wrapper {
+    background: #ffffff;
+    border-radius: 12px;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.08);
+    overflow-x: auto;      /* horizontal scroll only */
+    overflow-y: visible;   /* let rows expand vertically */
+    width: 100%;
+    padding: 8px;          /* optional padding */
+}
+
+/* =========================
+   TABLE STYLES
+========================= */
+table {
+    border-collapse: separate;
+    border-spacing: 0;
+    width: max-content;    /* grow with content */
+    font-size: 13px;
+    color: #1f2937;
+    table-layout: auto;    /* auto layout to support colspan properly */
+    transition: all 0.1s ease;
+    height: auto;          /* allow table to grow with rows */
+}
+
+thead th {
+    position: sticky;
+    top: 0;
+    background: #1e293b;
+    color: #fff;
+    padding: 10px 8px;
+    text-align: center;
+    font-weight: 600;
+    z-index: 5;
+    border-bottom: 1px solid #334155;
+    transition: width 0.2s ease; /* smooth width zoom */
+}
+
+thead th:first-child {
+    left: 0;
+    z-index: 6;
+    border-top-left-radius: 10px;
+}
+
+thead th:last-child {
+    border-top-right-radius: 10px;
+}
+
+tbody td {
+    padding: 8px 6px;
+    text-align: center;
+    background: #ffffff;
+    transition: background 0.15s ease, width 0.2s ease; /* zoom width transition */
+    border-bottom: solid 1px #ccc;
+    height: 40px; /* fixed row height */
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+tbody tr:hover td {
+    filter: brightness(90%);
+}
+
+/* =========================
+   FIXED FIRST COLUMN
+========================= */
+.fixed-column {
+    position: sticky;
+    left: 0;
+    background: #f9fafb;
+    font-weight: 600;
+    text-align: left;
+    padding-left: 10px;
+    z-index: 4;
+    border-right: 2px solid #e5e7eb;
+}
+
+.fixed-column::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    right: -2px; /* matches border-right width */
+    width: 20px; /* width of the mask */
+    height: 100%;
+    background: #f9fafb; /* same as fixed column background */
+    pointer-events: none; /* allow clicks to pass through */
+    z-index: 5; /* above table cells but below header */
+}
+/* =========================
+   SHIFT / STATUS CELLS
+========================= */
+.shift-cell {
+    background: #e0f2fe;
+    color: #0369a1;
+    font-weight: 600;
+    text-align: center;
+    vertical-align: middle;
+    cursor: pointer;
+}
+
+.weekend {
+    background: #606671;
+    color: #ffffff;
+}
+
+.holiday {
+    background: #fef3c7;
+    color: #92400e;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.leave {
+    background: #fee2e2;
+    color: #991b1b;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.oncall {
+    background-color: #d6a9d1;
+    color: #000;
+    font-weight: bold;
+    cursor: pointer;
+    transition: background-color 0.2s;
+}
+
+.oncall:hover {
+    background-color: #78c0e0;
+}
+
+/* =========================
+   SMALL LABELS
+========================= */
+.cell-label {
+    display: inline-block;
+    padding: 2px 6px;
+    border-radius: 999px;
+    font-size: 11px;
+    font-weight: 600;
+}
+
+/* =========================
+   MODAL STYLES
+========================= */
+.modal {
+    display: none; 
+    position: fixed;
+    z-index: 1000;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0,0,0,0.6);
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+    overflow-y: auto;
+    transition: opacity 0.3s ease;
+}
+
+.modal.show {
+    display: flex;
+}
+
+.modal-box {
+    background-color: #fff;
+    border-radius: 12px;
+    padding: 20px 25px;
+    width: 100%;
+    max-width: 450px;
+    box-shadow: 0 8px 20px rgba(0,0,0,0.3);
+    animation: slideDown 0.3s ease-out;
+    max-height: 90vh;
+    overflow-y: auto;
+}
+
+@keyframes slideDown {
+    from {
+        transform: translateY(-50px);
+        opacity: 0;
+    }
+    to {
+        transform: translateY(0);
+        opacity: 1;
+    }
+}
+
+.modal-close {
+    position: absolute;
+    top: 12px;
+    right: 16px;
+    font-size: 22px;
+    font-weight: bold;
+    color: #555;
+    cursor: pointer;
+    transition: color 0.2s ease;
+}
+
+.modal-close:hover {
+    color: #e74c3c;
+}
+
+#modalTitle {
+    font-size: 20px;
+    margin-bottom: 15px;
+    font-weight: 600;
+    color: #222;
+}
+
+#modalBody {
+    font-size: 16px;
+    line-height: 1.5;
+    white-space: pre-line;
+    color: #333;
+}
+
+/* =========================
+   SPECIAL TABLE HEADERS
+========================= */
+th.holiday {
+    background-color: #f0c412 ;
+    color: #92400e ;
+}
+
+th.rto {
+    background-color: #121dec;
+    color: #ffffff;
+}
+
+th.weekend {
+    background-color: #606671;
+    color: #ffffff;
+}
+
+/* =========================
+   FORM DROPDOWNS (MONTH/YEAR/SHIFT)
+========================= */
+
+form {
+    display: flex;
+    gap: 12px;
+    width: 70vw;       /* 70% of viewport width */
+    max-width: 100%;
+    flex-wrap: wrap;   /* wrap on small screens */
+    align-items: center;
+}
+
+form select {
+    flex: 1;                 /* distribute space evenly */
+    min-width: 120px;        /* never collapse too small */
+    padding: 10px 14px;      /* comfortable padding */
+    font-size: 14px;
+    font-weight: 500;
+    color: #1e293b;
+    border-radius: 10px;
+    border: 1px solid #cbd5e1;
+    background-color: #fff;
+    appearance: none;         /* remove default arrow */
+    cursor: pointer;
+    transition: all 0.2s ease;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.06);
+
+    /* Custom dropdown arrow */
+    background-image: url("data:image/svg+xml,%3Csvg width='12' height='8' viewBox='0 0 12 8' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%233b82f6' stroke-width='2' fill='none' stroke-linecap='round'/%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: right 12px center;
+    background-size: 12px 8px;
+}
+
+form select:hover {
+    border-color: #3b82f6;
+    box-shadow: 0 4px 12px rgba(59, 130, 246, 0.15);
+}
+
+form select:focus {
+    outline: none;
+    border-color: #3b82f6;
+    box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.2);
+}
+
+form select::-ms-expand {
+    display: none;  /* hide arrow in IE/Edge */
+}
+
+/* Responsive */
+@media (max-width: 600px) {
+    form select {
+        flex: 100%;
+    }
+}
+
+/* =========================
+   COLOR PICKER STYLES
+========================= */
+.legend-container {
+    margin-top: 20px;
+    text-align: left;
+}
+
+.legend-container h1 {
+    font-size: 1.5rem;
+    margin-bottom: 10px;
+}
+
+/* Wrapper for two columns */
+.color-picker-wrapper {
+    display: flex;
+    gap: 40px; /* space between the two columns */
+}
+
+/* Each column stacks labels vertically */
+.color-column {
+    display: flex;
+    flex-direction: column;
+    gap: 10px; /* space between labels */
+}
+
+/* Label alignment */
+.color-column label {
+    display: flex;
+    justify-content: flex-end;
+    align-items: center;
+    gap: 10px;
+}
+td.oncall.duty {
+    background-color: #b6ddb1;
+}

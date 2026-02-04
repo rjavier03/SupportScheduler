@@ -1,0 +1,273 @@
+/* -----------------------------
+   General Reset
+----------------------------- */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, Helvetica, sans-serif;
+    background: #f4f6f9;
+    color: #1f2937;
+}
+
+.container {
+    display: flex;
+    min-height: 100vh;
+}
+
+.main {
+    flex: 1;
+    padding: 20px;
+    overflow-y: auto;
+}
+
+/* -----------------------------
+   Dashboard Layout
+----------------------------- */
+.dashboard {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 20px;
+    justify-content: flex-start;
+    align-content: flex-start;
+    flex-direction: column;
+}
+
+/* Panels */
+.dashboard .panel {
+    display: flex;
+    flex-direction: column;
+    background: #fff;
+    border-radius: 14px;
+    padding: 18px;
+    box-shadow: 0 6px 18px rgba(0,0,0,0.08);
+}
+
+.dashboard .panel h2 {
+    font-size: 18px;
+    margin-bottom: 14px;
+    padding-bottom: 8px;
+    border-bottom: 1px solid #e5e7eb;
+}
+
+/* -----------------------------
+   Panel widths (3 top panels)
+----------------------------- */
+
+
+/* Heights */
+section.panel.rto-panel,
+section.panel.scrollable-panel {
+    height: fit-content; /* shrink to content */
+}
+
+.upcoming-panel {
+    height: 85vh;
+    display: flex;
+    flex-direction: column;
+    background: #fff;
+    border-radius: 14px;
+    padding: 18px;
+    box-shadow: 0 6px 18px rgba(0, 0, 0, 0.08);
+}
+
+/* Night Diff below RTO */
+section.panel.nightdiff-panel {
+    height: fit-content;
+}
+
+/* -----------------------------
+   Timeline for Upcoming Events
+----------------------------- */
+.timeline {
+    position: relative;
+    margin-top: 10px;
+    max-height: none;
+    overflow-y: hidden;
+    transition: max-height 0.3s;
+}
+
+.timeline::before {
+    content: '';
+    position: absolute;
+    left: 82px;
+    top: 0;
+    bottom: 0;
+    width: 2px;
+    background: #e5e7eb;
+}
+
+.timeline-item {
+    display: flex;
+    align-items: flex-start;
+    margin-bottom: 20px;
+    position: relative;
+}
+
+.timeline-date {
+    width: 70px;
+    font-size: 13px;
+    font-weight: 600;
+    color: #6b7280;
+    text-align: right;
+    padding-right: 12px;
+}
+
+.timeline-dot {
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+    margin-top: 4px;
+    margin-right: 14px;
+    z-index: 1;
+}
+
+.timeline-dot.leave { background: #f59e0b; }
+.timeline-dot.oncall { background: #16a34a; }
+.timeline-dot.holiday { background: #9333ea; }
+
+.timeline-content {
+    background: #f9fafb;
+    padding: 10px 14px;
+    border-radius: 10px;
+    width: 100%;
+    border-left: 4px solid;
+}
+
+.timeline-content.leave { border-color: #f59e0b; }
+.timeline-content.oncall { border-color: #16a34a; }
+.timeline-content.holiday { border-color: #9333ea; }
+
+/* Hidden / toggle */
+.hidden { display: none; }
+
+.view-more {
+    margin-top: 12px;
+    background: none;
+    border: none;
+    color: #2563eb;
+    font-weight: 600;
+    cursor: pointer;
+    padding: 0;
+}
+
+.view-more:hover { text-decoration: underline; }
+
+/* -----------------------------
+   RTO Panel
+----------------------------- */
+.rto-dates ul {
+    padding-left: 20px;
+    margin: 4px 0 0 0;
+}
+
+.amount {
+    font-size: 34px;
+    font-weight: bold;
+    color: #16a34a;
+    margin: 8px 0;
+}
+
+/* -----------------------------
+   Scrollable Panel
+----------------------------- */
+.scrollable-panel {
+    overflow-y: auto;
+}
+
+/* Empty State */
+.empty {
+    color: #9ca3af;
+    font-style: italic;
+    text-align: center;
+    padding: 10px 0;
+}
+
+/* -----------------------------
+   Responsive
+----------------------------- */
+@media(max-width: 1024px) {
+    .dashboard .panel {
+        width: 100%;
+        max-height: none;
+    }
+}
+
+/* Minor fixes for spacing */
+.timeline-item { margin-bottom: 15px; }
+
+/* -----------------------------
+   Night Differential Panel
+----------------------------- */
+.panel.nightdiff-panel {
+    background: #fff;
+    border-radius: 14px;
+    padding: 18px;
+    box-shadow: 0 6px 18px rgba(0,0,0,0.08);
+    height: fit-content;
+}
+
+.panel.nightdiff-panel h2 {
+    font-size: 18px;
+    margin-bottom: 10px;
+    padding-bottom: 6px;
+    border-bottom: 1px solid #e5e7eb;
+}
+
+.panel.nightdiff-panel .cutoff {
+    font-size: 14px;
+    color: #6b7280;
+    margin-bottom: 12px;
+}
+
+.panel.nightdiff-panel ul {
+    list-style: none;
+}
+
+.panel.nightdiff-panel ul li {
+    background: #f9fafb;
+    border-left: 4px solid #2563eb;
+    padding: 10px 14px;
+    border-radius: 8px;
+    margin-bottom: 10px;
+    transition: background 0.2s, transform 0.2s;
+}
+
+.panel.nightdiff-panel ul li:hover {
+    background: #e0f2fe;
+    transform: translateY(-2px);
+}
+
+.panel.nightdiff-panel ul li strong {
+    font-size: 15px;
+    color: #111827;
+}
+
+.panel.nightdiff-panel ul li br {
+    margin-bottom: 4px;
+}
+
+.panel.nightdiff-panel ul li span {
+    font-size: 13px;
+    color: #4b5563;
+}
+
+/* Night Diff / Day and Total highlight */
+.panel.nightdiff-panel ul li .per-day {
+    font-weight: 600;
+    color: #16a34a;
+}
+
+.panel.nightdiff-panel ul li .total-nd {
+    font-weight: 600;
+    color: #1e3a8a;
+}
+
+
+.panel-container {
+    display: flex;
+    gap: 20px;
+}

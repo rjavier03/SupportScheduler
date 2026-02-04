@@ -1,0 +1,286 @@
+/* --- General Reset --- */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Arial', sans-serif;
+}
+
+body {
+    background: #f4f6f9;
+    color: #333;
+}
+
+/* --- Container --- */
+.container {
+    display: flex;
+    min-height: 100vh;
+}
+
+/* --- Sidebar --- */
+.sidebar {
+    width: 220px;
+    background: #1e293b;
+    color: #fff;
+    padding: 20px;
+    flex-shrink: 0;
+}
+
+.sidebar .logo {
+    text-align: center;
+    margin-bottom: 30px;
+    font-size: 22px;
+    font-weight: bold;
+}
+
+.sidebar ul {
+    list-style: none;
+}
+
+.sidebar ul li {
+    margin-bottom: 15px;
+}
+
+.sidebar ul li a {
+    color: #cbd5e1;
+    text-decoration: none;
+    display: block;
+    padding: 10px 12px;
+    border-radius: 6px;
+    transition: 0.3s;
+}
+
+.sidebar ul li.active a,
+.sidebar ul li a:hover {
+    background: #3b82f6;
+    color: #fff;
+}
+
+/* --- Main Content --- */
+.content {
+    flex: 1;
+    padding: 30px;
+    overflow-x: auto;
+}
+
+/* --- Month / Year Selector --- */
+.month-year-form {
+    margin-bottom: 20px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 15px;
+    align-items: center;
+    font-size: 14px;
+}
+
+.month-year-form label {
+    font-weight: 600;
+    color: #1e293b;
+}
+
+.month-year-form select {
+    padding: 6px 12px;
+    border-radius: 6px;
+    border: 1px solid #cbd5e1;
+    background: #fff;
+    color: #1e293b;
+    cursor: pointer;
+    transition: 0.3s;
+    appearance: none;
+    background-image: url("data:image/svg+xml;charset=US-ASCII,%3Csvg width='10' height='6' viewBox='0 0 10 6' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M0 0l5 6 5-6z' fill='%233b82f6'/%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: right 10px center;
+    background-size: 10px 6px;
+}
+
+.month-year-form select:hover,
+.month-year-form select:focus {
+    border-color: #3b82f6;
+    outline: none;
+}
+
+/* --- Members Pool --- */
+.members-top {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-bottom: 25px;
+    background: #e0f2ff;
+    padding: 12px;
+    border-radius: 8px;
+    min-height: 60px;
+}
+
+.member-box {
+    padding: 6px 12px;
+    background: #3b82f6;
+    color: #fff;
+    font-size: 14px;
+    font-weight: 500;
+    border-radius: 6px;
+    cursor: grab;
+    user-select: none;
+    transition: transform 0.1s, box-shadow 0.2s;
+    white-space: nowrap;
+    text-align: center;
+}
+
+.member-box:active {
+    transform: scale(1.05);
+    box-shadow: 0 2px 8px rgba(0,0,0,0.2);
+}
+
+.member-box.assigned-member {
+    background-color: #10b981;
+}
+
+/* --- Weekend Pairs --- */
+.weekend-container {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 20px;
+}
+
+.weekend-pair , .skeletal {
+    display: flex;
+    flex-direction: column;
+    background: #e3f2fd;
+    border: 2px solid #2196F3;
+    border-radius: 8px;
+    padding: 10px;
+    min-width: 160px;
+}
+
+.weekend-slot {
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-start;
+    align-items: stretch;
+    margin-bottom: 10px;
+    padding: 6px;
+    background: #f9fafb;
+    border: 1px solid #cbd5e1;
+    border-radius: 8px;
+    width: 100%;
+}
+
+.weekend-slot:last-child {
+    margin-bottom: 0;
+}
+
+.date-label {
+    font-weight: bold;
+    margin-bottom: 3px;
+    font-size: 13px;
+    color: #1e293b;
+}
+
+.date-sub-label {
+    font-size: 12px;
+    color: #555;
+    margin-bottom: 8px;
+}
+
+/* --- Shift Slot Styling --- */
+.shift-slot {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    padding: 6px;
+    margin-bottom: 6px;
+    border-radius: 6px;
+    border: 1px solid #cbd5e1;
+    background: #fff;
+    transition: transform 0.2s, box-shadow 0.2s;
+    cursor: grab;
+}
+
+.shift-slot:hover {
+    transform: scale(1.02);
+    box-shadow: 0 3px 10px rgba(0,0,0,0.15);
+}
+
+/* --- Shift Types --- */
+.shift-slot.morning { background: #3b82f6; color: #fff; border: 1px solid #2563eb; }
+.shift-slot.afternoon { background: #f59e0b; color: #fff; border: 1px solid #d97706; }
+.shift-slot.night { background: #8b5cf6; color: #fff; border: 1px solid #7c3aed; }
+.shift-slot.oncall { background: #10b981; color: #fff; border: 1px solid #059669; }
+
+.shift-slot .shift-label {
+    font-weight: bold;
+    font-size: 13px;
+    margin-bottom: 4px;
+}
+
+/* Assigned Members in shift */
+.shift-slot .assigned-container {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    width: 100%;
+}
+
+/* --- Responsive --- */
+@media(max-width: 768px) {
+    .container {
+        flex-direction: column;
+    }
+
+    .sidebar {
+        width: 100%;
+        display: flex;
+        overflow-x: auto;
+    }
+
+    .weekend-container {
+        flex-direction: column;
+    }
+
+    .weekend-pair {
+        min-width: 100%;
+    }
+}
+
+
+/* Dropdown styling */
+select {
+    padding: 6px 10px;
+    font-size: 14px;
+    border-radius: 6px;
+    border: 1px solid #cbd5e1;
+    background-color: #fff;
+    color: #1e293b;
+    cursor: pointer;
+    transition: 0.2s;
+}
+/* Hover & focus effect */
+.month-year-form select:hover,
+.month-year-form select:focus {
+    border-color: #3b82f6;
+    outline: none;
+}
+
+/* Label for dropdown */
+label {
+    font-weight: 600;
+    color: #1e293b;
+}
+.skeletal-header {
+    display: flex;
+    align-items: flex-start; /* align line and text at the top */
+    gap: 10px; /* spacing between line and text */
+}
+
+.vertical-line {
+    width: 2px;
+    height: 100%; /* adjust as needed */
+    background-color: #333;
+}
+.duty {
+    transform: rotate(90deg);
+    transform-origin: left top;
+    font-size: 22px;
+    font-weight: bold;
+    margin: 0;
+    margin-left: 15px;
+}
